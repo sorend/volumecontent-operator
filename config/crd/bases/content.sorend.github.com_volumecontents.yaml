@@ -4,9 +4,9 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     controller-gen.kubebuilder.io/version: v0.22.0
-  name: volumecontents.content.storage.example.io
+  name: volumecontents.content.sorend.github.com
 spec:
-  group: content.storage.example.io
+  group: content.sorend.github.com
   names:
     kind: VolumeContent
     listKind: VolumeContentList

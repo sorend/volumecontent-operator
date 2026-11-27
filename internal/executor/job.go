@@ -16,12 +16,12 @@ import (
 )
 
 const (
-	OwnerLabel           = "content.storage.example.io/owner-uid"
-	IdentityAnnotation   = "content.storage.example.io/identity"
-	RevisionAnnotation   = "content.storage.example.io/revision"
-	PVCUIDAnnotation     = "content.storage.example.io/pvc-uid"
-	AttemptAnnotation    = "content.storage.example.io/attempt"
-	ClaimOwnerAnnotation = "content.storage.example.io/owner-uid"
+	OwnerLabel           = contentv1alpha1.GroupName + "/owner-uid"
+	IdentityAnnotation   = contentv1alpha1.GroupName + "/identity"
+	RevisionAnnotation   = contentv1alpha1.GroupName + "/revision"
+	PVCUIDAnnotation     = contentv1alpha1.GroupName + "/pvc-uid"
+	AttemptAnnotation    = contentv1alpha1.GroupName + "/attempt"
+	ClaimOwnerAnnotation = contentv1alpha1.GroupName + "/owner-uid"
 )
 
 func JobName(uid, identity string, attempt int32) string {

@@ -11,7 +11,7 @@ spec:
     requests:
       storage: {{ .Values.storage.size }}
 ---
-apiVersion: content.storage.example.io/v1alpha1
+apiVersion: content.sorend.github.com/v1alpha1
 kind: VolumeContent
 metadata:
   name: {{ .Release.Name }}

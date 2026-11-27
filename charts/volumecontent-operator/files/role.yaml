@@ -42,7 +42,7 @@ rules:
   - list
   - watch
 - apiGroups:
-  - content.storage.example.io
+  - content.sorend.github.com
   resources:
   - volumecontents
   verbs:
@@ -52,13 +52,13 @@ rules:
   - update
   - watch
 - apiGroups:
-  - content.storage.example.io
+  - content.sorend.github.com
   resources:
   - volumecontents/finalizers
   verbs:
   - update
 - apiGroups:
-  - content.storage.example.io
+  - content.sorend.github.com
   resources:
   - volumecontents/status
   verbs:

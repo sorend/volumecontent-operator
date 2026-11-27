@@ -54,12 +54,12 @@ type VolumeContentReconciler struct {
 	WorkerImage string
 }
 
-const finalizer = "content.storage.example.io/stop-workers"
+const finalizer = contentv1alpha1.GroupName + "/stop-workers"
 const maxAttempts int32 = 4
 
-// +kubebuilder:rbac:groups=content.storage.example.io,resources=volumecontents,verbs=get;list;watch;update;patch
-// +kubebuilder:rbac:groups=content.storage.example.io,resources=volumecontents/status,verbs=get;update;patch
-// +kubebuilder:rbac:groups=content.storage.example.io,resources=volumecontents/finalizers,verbs=update
+// +kubebuilder:rbac:groups=content.sorend.github.com,resources=volumecontents,verbs=get;list;watch;update;patch
+// +kubebuilder:rbac:groups=content.sorend.github.com,resources=volumecontents/status,verbs=get;update;patch
+// +kubebuilder:rbac:groups=content.sorend.github.com,resources=volumecontents/finalizers,verbs=update
 // +kubebuilder:rbac:groups="",resources=persistentvolumeclaims,verbs=get;list;watch;update;patch
 // +kubebuilder:rbac:groups="",resources=pods,verbs=get;list;watch;delete
 // +kubebuilder:rbac:groups="",resources=events,verbs=create;patch

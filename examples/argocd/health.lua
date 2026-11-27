@@ -1,4 +1,4 @@
--- Put under resource.customizations.health.content.storage.example.io_VolumeContent
+-- Put under resource.customizations.health.content.sorend.github.com_VolumeContent
 -- in your existing argocd-cm ConfigMap. Do not replace the entire ConfigMap.
 local health = { status = "Progressing", message = "Waiting for content reconciliation" }
 if obj.spec and obj.spec.suspend then

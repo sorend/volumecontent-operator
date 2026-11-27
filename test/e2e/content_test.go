@@ -53,7 +53,7 @@ spec:
       persistentVolumeClaim:
         claimName: content-test
 ---
-apiVersion: content.storage.example.io/v1alpha1
+apiVersion: content.sorend.github.com/v1alpha1
 kind: VolumeContent
 metadata:
   name: content-test

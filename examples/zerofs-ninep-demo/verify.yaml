@@ -1,0 +1,63 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: operator-source-verify
+  namespace: volumecontent-demo
+  labels:
+    app.kubernetes.io/part-of: volumecontent-demo
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 300
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/part-of: volumecontent-demo
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: verify
+          image: busybox:1.37.0
+          command: [/bin/sh, -ec]
+          args:
+            - |
+              root=/content/operator-source/current
+              test -L "$root"
+              test -f "$root/api/v1alpha1/volumecontent_types.go"
+              test -f "$root/cmd/main.go"
+              test -f "$root/cmd/worker/main.go"
+              test -f "$root/internal/controller/volumecontent_controller.go"
+              test ! -e "$root/.git"
+              cd "$root"
+              echo 'd96e02b42865305f71c2b66a74a18888ca1516a273c7668395e6d479c809d074  go.mod' | sha256sum -c -
+              echo 'Verified pinned operator source on the zerofs-ninep PVC'
+              ls -la
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          volumeMounts:
+            - name: content
+              mountPath: /content
+              readOnly: true
+      volumes:
+        - name: content
+          persistentVolumeClaim:
+            claimName: operator-source
+            readOnly: true

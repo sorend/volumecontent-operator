@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: operator-source
+  namespace: volumecontent-demo
+  labels:
+    app.kubernetes.io/part-of: volumecontent-demo
+spec:
+  storageClassName: zerofs-ninep
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi

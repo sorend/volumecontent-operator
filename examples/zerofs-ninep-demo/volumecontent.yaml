@@ -1,0 +1,20 @@
+apiVersion: content.sorend.github.com/v1alpha1
+kind: VolumeContent
+metadata:
+  name: operator-source
+  namespace: volumecontent-demo
+  labels:
+    app.kubernetes.io/part-of: volumecontent-demo
+spec:
+  source:
+    git:
+      repository: https://github.com/sorend/volumecontent-operator.git
+      revision: e279585db80de3e493ba445e0fc50bce636b4adc
+      path: .
+  target:
+    claimName: operator-source
+    path: /operator-source
+  strategy:
+    type: Revisioned
+    retainRevisions: 2
+  mode: OnChange

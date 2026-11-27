@@ -7,7 +7,7 @@ a `current` symlink. Applications read local files without synchronization sidec
 
 ## MVP scope
 
-- Namespaced `content.storage.example.io/v1alpha1` VolumeContent API.
+- Namespaced `content.sorend.github.com/v1alpha1` VolumeContent API.
 - HTTPS/SSH Git sources, full lowercase 40-character commit SHAs, directory selection.
 - Public repositories and Secret-mounted HTTPS or SSH credentials.
 - `Revisioned` publication, release retention, and `OnChange` reconciliation.
@@ -110,7 +110,7 @@ octocat/Hello-World repository (a `README` fixture, not a rendered website).
 Your cluster must have a default filesystem storage class, or edit the sample PVC.
 
 ```yaml
-apiVersion: content.storage.example.io/v1alpha1
+apiVersion: content.sorend.github.com/v1alpha1
 kind: VolumeContent
 metadata:
   name: homepage
@@ -175,7 +175,7 @@ automatically trigger Jobs. Force a fresh fetch after credential changes with:
 
 ```sh
 kubectl annotate volumecontent homepage \
-  content.storage.example.io/reconcile-request="$(date +%s)" --overwrite
+  content.sorend.github.com/reconcile-request="$(date +%s)" --overwrite
 ```
 
 - Jobs are deterministic per resource UID, identity, and attempt. Updates run
@@ -241,6 +241,9 @@ No production cluster or Syncthing node-migration tests are implied.
 
 Optional GitOps examples are in `examples/argocd/`; these are manifests, not controller
 integrations. The source revision must belong to the actual content repository.
+
+Early installations using the placeholder API group require an explicit resource
+migration before upgrading; see [API group migration](docs/api-group-migration.md).
 
 ## License
 

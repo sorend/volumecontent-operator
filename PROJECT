@@ -3,7 +3,7 @@
 # and allow the plugins properly work.
 # More info: https://book.kubebuilder.io/reference/project-config.html
 cliVersion: 4.16.0
-domain: storage.example.io
+domain: sorend.github.com
 layout:
 - go.kubebuilder.io/v4
 projectName: volumecontent-operator
@@ -13,7 +13,7 @@ resources:
     crdVersion: v1
     namespaced: true
   controller: true
-  domain: storage.example.io
+  domain: sorend.github.com
   group: content
   kind: VolumeContent
   path: github.com/sorend/volumecontent-operator/api/v1alpha1
