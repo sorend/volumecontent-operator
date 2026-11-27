@@ -1,0 +1,6 @@
+apiVersion: v2
+name: volumecontent-operator
+description: Git-backed, revisioned content publication to existing Kubernetes PVCs
+type: application
+version: 0.1.0
+appVersion: 0.1.0

@@ -1,0 +1,10 @@
+content:
+  repository: https://github.com/sorend/volumecontent-operator.git
+  # Required: provide a published full commit SHA (Argo CD can inject its revision).
+  revision: ""
+  path: examples/static-website/public
+storage:
+  size: 1Gi
+  className: ""
+nginx:
+  image: nginxinc/nginx-unprivileged:1.28-alpine

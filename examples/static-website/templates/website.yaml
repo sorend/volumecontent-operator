@@ -1,0 +1,93 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  accessModes: [ReadWriteOnce]
+  {{- if .Values.storage.className }}
+  storageClassName: {{ .Values.storage.className | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.storage.size }}
+---
+apiVersion: content.storage.example.io/v1alpha1
+kind: VolumeContent
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  source:
+    git:
+      repository: {{ .Values.content.repository | quote }}
+      revision: {{ required "content.revision must be a published full commit SHA" .Values.content.revision | quote }}
+      path: {{ .Values.content.path | quote }}
+  target:
+    claimName: {{ .Release.Name }}
+    path: /website
+  strategy:
+    type: Revisioned
+    retainRevisions: 2
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-nginx
+data:
+  default.conf: |
+    server {
+      listen 8080;
+      root /content/website/current;
+      index index.html;
+      location / { try_files $uri $uri/ =404; }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: nginx
+          image: {{ .Values.nginx.image }}
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /index.html
+              port: http
+          volumeMounts:
+            - name: content
+              mountPath: /content
+              readOnly: true
+            - name: nginx
+              mountPath: /etc/nginx/conf.d
+              readOnly: true
+      volumes:
+        - name: content
+          persistentVolumeClaim:
+            claimName: {{ .Release.Name }}
+        - name: nginx
+          configMap:
+            name: {{ .Release.Name }}-nginx
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  selector:
+    app: {{ .Release.Name }}
+  ports:
+    - port: 80
+      targetPort: http

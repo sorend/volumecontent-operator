@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: homepage
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/sorend/volumecontent-operator.git
+    targetRevision: main
+    path: examples/static-website
+    helm:
+      parameters:
+        - name: content.repository
+          value: $ARGOCD_APP_SOURCE_REPO_URL
+        - name: content.revision
+          value: $ARGOCD_APP_REVISION
+          forceString: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: websites
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

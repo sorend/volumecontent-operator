@@ -1,0 +1,4 @@
+apiVersion: v2
+name: volumecontent-static-website
+description: Minimal nginx website backed by a Git-populated PVC
+version: 0.1.0

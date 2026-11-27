@@ -1,0 +1,20 @@
+apiVersion: content.storage.example.io/v1alpha1
+kind: VolumeContent
+metadata:
+  labels:
+    app.kubernetes.io/name: volumecontent-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: volumecontent-sample
+spec:
+  source:
+    git:
+      repository: https://github.com/octocat/Hello-World.git
+      revision: 7fd1a60b01f91b314f59955a4e4d4e80d8edf11d
+      path: .
+  target:
+    claimName: homepage
+    path: /website
+  strategy:
+    type: Revisioned
+    retainRevisions: 2
+  mode: OnChange

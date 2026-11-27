@@ -1,0 +1,14 @@
+# Release defaults: publish the v0.1.0 Git tag through CI before using these.
+# Override both images with :main, :sha-<full-commit>, or digests for other builds.
+controller:
+  image: ghcr.io/sorend/volumecontent-controller:v0.1.0
+worker:
+  image: ghcr.io/sorend/volumecontent-worker:v0.1.0
+imagePullSecrets: []
+resources:
+  requests:
+    cpu: 10m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 128Mi

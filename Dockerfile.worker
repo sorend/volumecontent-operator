@@ -1,0 +1,16 @@
+ARG BASE_IMAGE=golang:1.26
+FROM --platform=$BUILDPLATFORM ${BASE_IMAGE} AS builder
+ARG TARGETOS
+ARG TARGETARCH
+WORKDIR /workspace
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH} go build -o /worker ./cmd/worker
+
+FROM alpine:3.23
+RUN apk add --no-cache git openssh-client ca-certificates && \
+    addgroup -g 65532 worker && adduser -D -u 65532 -G worker worker
+COPY --from=builder /worker /worker
+USER 65532:65532
+ENTRYPOINT ["/worker"]
